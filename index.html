@@ -176,11 +176,12 @@
     }
 
     .brand {
+      --brand-width: clamp(8rem, calc(27vw + 2.6rem), 10rem);
       display: grid;
       place-items: center start;
       flex: none;
-      inline-size: clamp(8rem, 11vw, 10rem);
-      block-size: 3.45rem;
+      inline-size: var(--brand-width);
+      block-size: max(3.45rem, var(--brand-width) / 3);
       color: var(--gold);
       text-decoration: none;
     }
@@ -347,23 +348,33 @@
 
     body:has(dialog[open]) { overflow: hidden; }
     dialog {
-      inline-size: min(58rem, 100% - 2 * var(--gutter));
-      max-block-size: 90dvh;
+      --lightbox-margin: clamp(.75rem, 2vw, 1rem);
+      --lightbox-padding: clamp(.6rem, 2vw, 1.25rem);
+      --lightbox-head-gap: .625rem;
+      --lightbox-max-height: calc(100dvh - 2 * var(--lightbox-margin));
+      inline-size: min(80rem, 100% - 2 * var(--lightbox-margin));
+      max-inline-size: none;
+      max-block-size: var(--lightbox-max-height);
       border: 1px solid var(--rule);
       padding: 0;
       background: var(--alternate);
       color: var(--cream);
     }
     dialog::backdrop { background: rgb(0 0 0 / 82%); }
-    .lightbox-inner { padding: clamp(.8rem, 3vw, 1.5rem); }
-    .lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: .75rem; }
+    .lightbox-inner { padding: var(--lightbox-padding); }
+    .lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: var(--lightbox-head-gap); }
     .lightbox-head h2 { font-size: clamp(1.65rem, 4vw, 2.55rem); }
     .lightbox-close { flex: none; }
     .cross { position: relative; inline-size: 1.2rem; }
     .cross::before, .cross::after { content: ""; position: absolute; inset-inline: 0; border-block-start: 1px solid; }
     .cross::before { transform: rotate(45deg); }
     .cross::after { transform: rotate(-45deg); }
-    .lightbox-photo { inline-size: 100%; max-block-size: 63dvh; object-fit: contain; background: var(--base); }
+    .lightbox-photo {
+      inline-size: 100%;
+      max-block-size: calc(var(--lightbox-max-height) - 2 * var(--lightbox-padding) - 3rem - var(--lightbox-head-gap) - 2px);
+      object-fit: contain;
+      background: var(--base);
+    }
     .lightbox-description, .lightbox-details { margin-block-start: .75rem; }
     .lightbox-details { display: grid; gap: .2rem; }
     .lightbox-details > div { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }
@@ -382,6 +393,7 @@
       :root { --section-space: clamp(6rem, 8vw, 7.5rem); --call-bar: 0px; }
       #contacts { padding-block-end: 3.5rem; }
       .header-inner { min-block-size: 6rem; }
+      .brand { --brand-width: clamp(9rem, 14.5vw, 12.75rem); }
       .nav { display: block; font-size: .95rem; }
       .mobile-call { display: none; }
       .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; column-gap: clamp(1.5rem, 5vw, 4rem); }
@@ -418,8 +430,6 @@
       #wordmark { display: none; }
     </style>
   </noscript>
-  <!-- УДАЛИТЬ ПРИ ЗАПУСКЕ НА НАСТОЯЩЕМ ДОМЕНЕ -->
-  <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
   <a class="skip-link text-link" href="#main" id="skip">Перейти к содержимому</a>
