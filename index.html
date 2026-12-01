@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f0d0a">
   <title>Корпусная мебель на заказ в Азове и Ростовской области | OrSo</title>
-  <meta name="description" content="Мебель OrSo — производство корпусной мебели на заказ. Свой цех, бесплатный замер. Выезд на замер и монтаж в Ростовской области и ЛНР.">
+  <meta name="description" content="Мебель OrSo — производство корпусной мебели на заказ. Полный цикл производства и бесплатный замер. Выезд на замер и монтаж в Ростовской области и ЛНР.">
   <link rel="canonical" href="__SITE_URL__">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Мебель OrSo">
   <meta property="og:title" content="Корпусная мебель на заказ в Азове и Ростовской области | OrSo">
-  <meta property="og:description" content="Мебель OrSo — производство корпусной мебели на заказ. Свой цех, бесплатный замер. Выезд на замер и монтаж в Ростовской области и ЛНР.">
+  <meta property="og:description" content="Мебель OrSo — производство корпусной мебели на заказ. Полный цикл производства и бесплатный замер. Выезд на замер и монтаж в Ростовской области и ЛНР.">
   <meta property="og:url" content="__SITE_URL__">
   <meta property="og:image" content="__SITE_URL__/img/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -176,7 +176,7 @@
     }
 
     .brand {
-      --brand-width: clamp(8rem, calc(27vw + 2.6rem), 10rem);
+      --brand-width: clamp(8rem, calc(53vw - 2.6rem), 12rem);
       display: grid;
       place-items: center start;
       flex: none;
@@ -380,6 +380,12 @@
     .lightbox-details > div { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }
     .lightbox-details dt { color: var(--muted); }
 
+    @media (width < 821px) {
+      .brand { overflow: clip; }
+      /* Use the empty margins inside the logo artwork on narrow screens. */
+      .brand img { transform: scale(1.16); }
+    }
+
     @media (min-width: 600px) {
       .advantages li { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; }
       .gallery-top { grid-template-columns: 1fr auto; align-items: end; }
@@ -430,6 +436,8 @@
       #wordmark { display: none; }
     </style>
   </noscript>
+  <!-- УДАЛИТЬ ПРИ ЗАПУСКЕ НА НАСТОЯЩЕМ ДОМЕНЕ -->
+  <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
   <a class="skip-link text-link" href="#main" id="skip">Перейти к содержимому</a>
@@ -462,13 +470,13 @@
       <div class="hero-layout">
         <div class="hero-copy">
           <h1 id="hero-title">Корпусная мебель на заказ в Азове и по Ростовской области</h1>
-          <p class="hero-lead" id="hero-lead">Свой цех и бесплатный замер. После монтажа убираем за собой.</p>
+          <p class="hero-lead" id="hero-lead">Полный цикл производства и бесплатный замер. После монтажа убираем за собой.</p>
           <div class="hero-actions">
             <a class="button" id="hero-call" href="tel:+79185039787">
               <svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 3 4 4-2.5 2.5a15 15 0 0 0 7 7L17 14l4 4-2 2c-1.5 1.5-6.5.5-11-4S2.5 6.5 4 5z" />
               </svg>Позвонить</a>
-            <a class="text-link" id="hero-telegram" href="https://t.me/+79064160180" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+            <a class="text-link" id="hero-telegram" href="https://web.max.ru/67649862" target="_blank" rel="noopener noreferrer">Написать в Max</a>
           </div>
         </div>
         <div class="hero-art" id="hero-art">
@@ -648,7 +656,7 @@
             <div>
               <p class="contact-label" id="contact-links-label">Написать</p>
               <ul class="contact-links" id="contact-links" role="list">
-                <li><a class="text-link" href="https://t.me/+79064160180" target="_blank" rel="noopener noreferrer">Написать в Telegram</a></li>
+                <li><a class="text-link" href="https://web.max.ru/67649862" target="_blank" rel="noopener noreferrer">Написать в Max</a></li>
                 <li><a class="text-link" href="https://vk.ru/mebel_orso" target="_blank" rel="noopener noreferrer">Написать ВКонтакте</a></li>
               </ul>
             </div>
